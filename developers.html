@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>For developers · OpenGlossa</title>
+<meta name="description" content="Build OpenGlossa plugins and themes, control the app from your own program, or connect an AI app over MCP.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%2314213D'/%3E%3Cpath fill='%23F1D023' fill-rule='evenodd' d='M40 8H88V24C112 50 106 70 64 124C22 70 16 50 40 24Z M56 24V40H40V56H56V88H72V56H88V40H72V24Z'/%3E%3C/svg%3E">
+<style>
+:root { --bg: #fdfcf8; --text: #14213d; --soft: #4a5572; --line: #e3dfd3; --button: #14213d; --on-button: #fff; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #101827; --text: #f4f1e8; --soft: #b9bfd0; --line: #2a3550; --button: #f1d023; --on-button: #14213d; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; text-align: center; }
+main, footer { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+header { padding: 56px 0 28px; }
+header img { width: min(380px, 85%); height: auto; }
+h1 { font-size: 1.6rem; line-height: 1.3; margin: 24px 0 8px; }
+p { color: var(--soft); margin: 8px auto; max-width: 36em; }
+.buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 24px 0 8px; }
+.button { display: inline-block; padding: 11px 22px; border-radius: 8px; border: 2px solid var(--button); color: var(--text); text-decoration: none; font-weight: 600; }
+.button.main { background: var(--button); color: var(--on-button); }
+.shot { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; margin: 28px 0; }
+ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; text-align: left; }
+li { border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; color: var(--soft); }
+li.wide { grid-column: 1 / -1; }
+li strong { display: block; color: var(--text); }
+footer { border-top: 1px solid var(--line); margin-top: 40px; padding-top: 28px; padding-bottom: 40px; }
+footer small { display: block; color: var(--soft); margin-top: 20px; }
+a { color: inherit; }
+
+body { text-align: left; }
+main, footer { max-width: 720px; }
+header { padding: 32px 0 8px; }
+header img { width: 220px; }
+h1 { margin-top: 32px; }
+h2 { font-size: 1.25rem; margin: 40px 0 8px; padding-top: 24px; border-top: 1px solid var(--line); }
+p { margin: 8px 0; }
+main ul { display: block; list-style: disc; padding-left: 20px; color: var(--soft); }
+main li { display: list-item; border: 0; border-radius: 0; padding: 2px 0; }
+main li strong { display: inline; }
+code { font-size: .9em; overflow-wrap: anywhere; }
+footer { text-align: center; }
+footer p { margin: 0 auto; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <a href="./">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="logo-name-dark.svg">
+        <img src="logo-name-light.svg" alt="OpenGlossa home" width="486" height="126">
+      </picture>
+    </a>
+    <h1>For developers</h1>
+    <p>OpenGlossa is free, open source software, and you can add to it without changing its code. There are three ways in: write a plugin or theme, control the app from your own program, or connect an AI app.</p>
+  </header>
+
+  <h2>Plugins and themes</h2>
+  <p>A plugin connects OpenGlossa to another program or service, or adds a small tool. It is a folder with a description file and some JavaScript, with no build step. A theme changes how the app looks and has no code. A plugin can do only what it asks permission for, and it starts turned off.</p>
+  <ul>
+    <li><a href="https://github.com/Open-Glossa/glossa/blob/main/docs/plugin-tutorial.md">Write your first plugin</a></li>
+    <li><a href="https://github.com/Open-Glossa/glossa/blob/main/docs/plugin-handbook.md">Plugin handbook</a>: handlers, errors and troubleshooting</li>
+    <li><a href="https://github.com/Open-Glossa/glossa/blob/main/docs/plugins.md">Plugin reference</a>: permissions and limits</li>
+    <li><a href="https://github.com/Open-Glossa/glossa/blob/main/docs/glossa.d.ts">Type definitions</a> for everything a plugin can call</li>
+    <li><a href="https://github.com/Open-Glossa/glossa/blob/main/docs/themes.md">Make a theme</a></li>
+    <li><a href="https://github.com/Open-Glossa/glossa/tree/main/docs/examples/plugins">Example plugins</a></li>
+    <li><a href="https://github.com/Open-Glossa/glossa-plugins">Share yours in the plugin store</a>. Every submission is reviewed before it is listed.</li>
+  </ul>
+
+  <h2>Control the app from your program</h2>
+  <p>With the local API, another program on the same computer can open a passage, book, note, sermon or search in the desktop app. With more permission it can read the library, or add and change notes, highlights and lists.</p>
+  <p>It is off until you turn it on, and you approve each program that asks to connect. It listens only on your own computer, so a web page cannot use it.</p>
+  <ul>
+    <li><a href="https://github.com/Open-Glossa/glossa/blob/main/docs/local-api.md">Local API guide</a></li>
+  </ul>
+
+  <h2>Connect an AI app</h2>
+  <p>AI apps that support the <a href="https://modelcontextprotocol.io">Model Context Protocol (MCP)</a> can work with your library. Book and Bible text follows each title's license: the app gets quotations up to the limit, and personal copies of books are withheld.</p>
+  <ul>
+    <li><strong>Read only:</strong> the installed desktop app can do this itself, using its <code>mcp-assistant</code> mode.</li>
+    <li><strong>Read and make changes:</strong> this uses the <code>glossa</code> command line tool, which for now you <a href="https://github.com/Open-Glossa/glossa/blob/main/docs/building.md">build from the source code</a>. It can only read until you turn on <strong style="display:inline">Let AI apps make changes</strong> under Settings, Privacy, AI apps.</li>
+  </ul>
+  <p><a href="https://github.com/Open-Glossa/glossa/blob/main/docs/mcp.md">MCP guide</a></p>
+
+  <h2>Licensing your work</h2>
+  <ul>
+    <li><strong>Making a plugin:</strong> your plugin is yours. Choose any license you like, open source or not, as long as it uses only the <a href="https://github.com/Open-Glossa/glossa/blob/main/LICENSE-EXCEPTION.md">documented plugin interface</a>.</li>
+    <li><strong>Listing it in the plugin store:</strong> open source and closed source plugins are both welcome. Every plugin is reviewed before it is listed.</li>
+    <li><strong>Changing or reusing OpenGlossa's own code:</strong> if you share your version, or let others use it over a network, it must stay open source under the <a href="https://github.com/Open-Glossa/glossa/blob/main/LICENSE">AGPL v3</a>. The example plugins and a few other <a href="https://github.com/Open-Glossa/glossa/blob/main/NOTICE">plugin files</a> are under Apache 2.0 instead, so you can copy them into your own plugin.</li>
+  </ul>
+
+  <h2>Change OpenGlossa itself</h2>
+  <p>See <a href="https://github.com/Open-Glossa/glossa/blob/main/CONTRIBUTING.md">how to contribute</a> and <a href="https://github.com/Open-Glossa/glossa/blob/main/docs/building.md">how to build it</a>.</p>
+</main>
+<footer>
+  <div class="buttons">
+    <a class="button" href="./">Home</a>
+    <a class="button main" href="https://openglossa.app/">Open the app</a>
+    <a class="button" href="https://github.com/Open-Glossa/glossa">GitHub</a>
+    <a class="button" href="https://buymeacoffee.com/perlsowisdom">Support</a>
+  </div>
+  <small>© 2026 Jesse Perl · Free software under the
+    <a href="https://github.com/Open-Glossa/glossa/blob/main/LICENSE">AGPL v3</a> ·
+    <a href="https://github.com/Open-Glossa/glossa">Source code</a> ·
+    <a href="https://github.com/Open-Glossa/glossa/blob/main/docs/privacy.md">Privacy</a></small>
+</footer>
+</body>
+</html>

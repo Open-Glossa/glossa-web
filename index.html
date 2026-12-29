@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>OpenGlossa: a free Bible study app</title>
-<meta name="description" content="Read the Bible, write your sermons and keep your work. Free, with no account.">
+<meta name="description" content="Read the Bible, write your sermons and keep your work. Free, with no account, and it works with your other tools.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%2314213D'/%3E%3Cpath fill='%23F1D023' fill-rule='evenodd' d='M40 8H88V24C112 50 106 70 64 124C22 70 16 50 40 24Z M56 24V40H40V56H56V88H72V56H88V40H72V24Z'/%3E%3C/svg%3E">
 <style>
 :root { --bg: #fdfcf8; --text: #14213d; --soft: #4a5572; --line: #e3dfd3; --button: #14213d; --on-button: #fff; }
@@ -23,7 +23,7 @@ p { color: var(--soft); margin: 8px auto; max-width: 36em; }
 .button { display: inline-block; padding: 11px 22px; border-radius: 8px; border: 2px solid var(--button); color: var(--text); text-decoration: none; font-weight: 600; }
 .button.main { background: var(--button); color: var(--on-button); }
 .shot { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; margin: 28px 0; }
-ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; text-align: left; }
+ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr)); gap: 16px; text-align: left; }
 li { border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; color: var(--soft); }
 li strong { display: block; color: var(--text); }
 footer { border-top: 1px solid var(--line); margin-top: 40px; padding-top: 28px; padding-bottom: 40px; }
@@ -47,6 +47,7 @@ a { color: inherit; }
   </header>
   <img class="shot" src="read.png" alt="Romans 8 in two translations side by side, with notes on the chapter beside it">
   <ul>
+    <li><strong>Works with your other tools</strong>Your work is not locked in. Save it as Word or Markdown files, and on your computer connect other apps through plugins.</li>
     <li><strong>Study</strong>Search your Bibles, books and notes at once, and see the Greek and Hebrew words behind the English.</li>
     <li><strong>Write</strong>Keep notes and sermons next to the Bible text, with each point linked to its passage.</li>
     <li><strong>Private</strong>No tracking and no ads. Your work stays on your own computer.</li>
